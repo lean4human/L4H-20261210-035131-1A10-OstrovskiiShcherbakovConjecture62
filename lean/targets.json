@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-035131-1A10-OstrovskiiShcherbakovConjecture62",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For all integers $0 \\le k < n \\le t$ and every self-conjugate grid $z_{1:n} \\in \\mathbb{D}^n$, prove that $|Q_{t,n,k}(z_{1:n}+1_n)| \\le 1$. If additionally $\\operatorname{Re}(z_{1:n}) \\in \\mathbb{R}^n_+$, prove $|s_{(t-n\\mid n-k-1)}(z_{1:n})| \\le \\binom{t}{n}|e_{n-k}(z_{1:n})|$.",
+          "title": "Refutation of Ostrovskii–Shcherbakov Conjecture 6.2",
+          "value": "This conjecture asks whether two Schur-polynomial bounds hold uniformly for self-conjugate grids in the closed unit disk, with a right-half-plane condition for the second bound."
+        },
+        "zh": {
+          "statement": "对所有整数 $0 \\le k < n \\le t$ 及每个自共轭网格 $z_{1:n} \\in \\mathbb{D}^n$，证明 $|Q_{t,n,k}(z_{1:n}+1_n)| \\le 1$。若另有 $\\operatorname{Re}(z_{1:n}) \\in \\mathbb{R}^n_+$，证明 $|s_{(t-n\\mid n-k-1)}(z_{1:n})| \\le \\binom{t}{n}|e_{n-k}(z_{1:n})|$。",
+          "title": "Ostrovskii–Shcherbakov 猜想 6.2 的否证",
+          "value": "这条猜想询问闭单位圆盘中的自共轭网格是否统一满足两个 Schur 多项式界，第二个界还要求实部逐坐标非负。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dmitrii M. Ostrovskii",
+          "Pavel S. Shcherbakov"
+        ],
+        "locator": "Conjecture 6.2 (equivalent to Conjecture 6.1), printed p. 15, equation (34), including the second displayed inequality.",
+        "path": "README.md",
+        "prior_credit": "Ostrovskii and Shcherbakov state Conjecture 6.2 in arXiv:2508.13554v2. TrureTuring provides a kernel-checked refutation of the formal universal claim at revision 60e05b8f00446405fcf3d4251896a4c004852ef7, declaration D5.S3.Analytic.Interpolation.SelfConjugateGridSchurRatioRefutation.result, using (t,n,k)=(3,2,1) and a conjugate pair in the unit disk.",
+        "revision": "fcbddcc669c6455e7bcdb6b501eb630b6b1f9930",
+        "sha256": "1c83c015971b55dd5de5c686b152f2af8dc90224eca18356e24142fcebc04386"
+      },
+      "state": "preparing",
+      "target_digest": "792dd53f9f75cab9a3cc0020ac3d3aa7c3b85cf8a0919162ca235c9568f6e7f4"
+    }
+  }
 }
