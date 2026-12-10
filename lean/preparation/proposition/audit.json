@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The constraints exclude n=0 and allow k=0, n=t, repeated entries and norm-one entries. No positivity or distinctness restriction is inserted.",
+      "clause": "quantified-grid-domain",
+      "conclusion": "For every admissible grid, Lean requires both the first bound and the conditional second bound under the same universal parameters.",
+      "definitions": "The finite list z is a function Fin n → ℂ; the norm condition is equivalent to membership in the Cartesian product of n closed unit disks.",
+      "dependencies": "Paper p.3 Notation defines the closed disk, vector of ones and nonnegative orthant; p.15 Conjecture 6.2 gives the parameter chain.",
+      "hypotheses": "The grid must satisfy Definition 6.1 and the coordinatewise closed-disk condition before either bound is asserted.",
+      "nonvacuity": "The conjugate pair at (t,n,k)=(3,2,1) in the archived result supplies an admissible grid, and a pair of real zeros also satisfies the domain.",
+      "quantifiers": "Every k,n,t satisfying the displayed nonnegative integer chain is quantified universally; Nat is exact because k is nonnegative and n,t are larger.",
+      "scope_and_credit": "The domain is that of both clauses of the authors’ Conjecture 6.2. The fixed TrureTuring claim uses the identical binders.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real values absent from the list have count zero, which is even. Nonreal repetitions need only have a conjugate present under the literal definition.",
+      "clause": "self-conjugacy",
+      "conclusion": "The conjunction is precisely the literal two-condition definition supplied by the authors and is required for both conjectured inequalities.",
+      "definitions": "Definition 6.1(i) uses set membership of each nonreal conjugate, exactly as encoded; part (ii) counts each real value in the finite list and requires an even count.",
+      "dependencies": "Paper p.15 Definition 6.1 lines 891–892 supplies both conditions. The subsequent informal real-coefficient characterization is stronger if nonreal multiplicities are unequal.",
+      "hypotheses": "The imaginary-part test distinguishes nonreal coordinates. Real values are cast into ℂ before equality testing and counting.",
+      "nonvacuity": "The fixed counterexample contains two nonreal conjugate entries and no real entries, so the real multiplicity requirement holds.",
+      "quantifiers": "The first universal quantifier ranges over all coordinate indices, with an existential index for each nonreal coordinate; the second ranges over all real values.",
+      "scope_and_credit": "Use the explicit Definition 6.1 as written, matching the fixed TrureTuring selfConjugate definition at lines 29–34.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset and multiset contribute one when d=0, and an impossible column or oversized subset contributes zero. A hook with a=0 is a single column.",
+      "clause": "symmetric-polynomials",
+      "conclusion": "Each elementary monomial and each hook-tableau monomial receives exactly its prescribed multiplicity, matching the paper’s Kostka expansion.",
+      "definitions": "The e sum uses d-element subsets, h uses d-element multisets, and schurHook enumerates the SSYT corner with a weakly increasing arm and strictly increasing leg.",
+      "dependencies": "Paper Section 3 pp.7–8, (18), (19), defines finite-variable specialization, SSYT and hook notation. The fixed archive explains grouping by tableau content.",
+      "hypotheses": "For the actual hooks, the chain k<n≤t ensures t−n≥0 and n−k−1≥0, so natural subtraction gives the intended indices.",
+      "nonvacuity": "The definitions apply to every finite complex grid, including the archived two-coordinate witness where e_1 and both needed hook values are evaluated.",
+      "quantifiers": "The polynomial indices a,b,d are natural numbers; each sum ranges over the full finite alphabet Fin n and the prescribed shapes or cardinalities.",
+      "scope_and_credit": "This is a finite-variable realization of standard symmetric polynomials used by Ostrovskii and Shcherbakov, and the definitions agree with the pinned declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t=n there is only d=0, giving the source’s equality on regular points; at zero denominator the Lean norm bound is trivially satisfied by the totalized value.",
+      "clause": "ratio-definition",
+      "conclusion": "The resulting function agrees with the rational formula wherever the denominator is nonzero. The explicit total-division convention assigns zero at its zero denominator.",
+      "definitions": "Each summand has sign (−1)^d, numerator binom(t,n+d) times s_(d|n−k−1), and denominator binom(t,n) times e_(n−k), exactly the displayed rational formula.",
+      "dependencies": "Paper p.13 immediately before Corollary 6.1 lines 800–808 gives Q, and (30) uses it. Mathlib complex division is explicitly disclosed in the frozen assumptions.",
+      "hypotheses": "The index conditions make binom(t,n) positive and the hook indices nonnegative. The denominator can still vanish through its elementary symmetric factor.",
+      "nonvacuity": "The fixed counterexample has e_1(z+1)=1/5 at n=2,t=3, so the ratio has a genuine nonzero denominator and its refutation is unaffected by totalization.",
+      "quantifiers": "For fixed admissible natural t,n,k, the ratio is defined on an arbitrary n-coordinate complex tuple. The index d ranges inclusively from zero to t−n.",
+      "scope_and_credit": "The scope is the displayed Schur-ratio inequality on its ordinary domain with a disclosed total extension. No analytic removable-singularity value or identity at poles is asserted.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint t=n is included. At poles the stated total-division convention makes the first bound hold, and ordinary rational values are unchanged elsewhere.",
+      "clause": "first-inequality",
+      "conclusion": "The magnitude of the shifted ratio must be at most one, precisely the inequality and direction in equation (34).",
+      "definitions": "The notation z+1 is pointwise addition of the constant complex numeral one on Fin n, corresponding to the vector 1_n; norm is complex modulus.",
+      "dependencies": "Paper p.15 equation (34) and p.13 ratio definition are decisive. The fixed theorem result lines 75–118 contradicts this exact first conjunct.",
+      "hypotheses": "Only self-conjugacy, closed unit-disk membership and the integer chain precede this bound. The real-part premise is confined to the other conjunct.",
+      "nonvacuity": "The archived theorem uses t=3,n=2,k=1 and the two points −9/10±(2/5)i, giving ratio 73/60 on an admissible grid with nonzero denominator.",
+      "quantifiers": "The first inequality is required for every admissible k,n,t and grid, independently of the real-part assumption used in the second inequality.",
+      "scope_and_credit": "The original conjecture is due to Ostrovskii and Shcherbakov. TrureTuring’s certified counterexample refutes the conjunction through this first bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When t=n the hook is a single column of height n−k, equal to e_(n−k), and binom(n,n)=1. Zero elementary value remains a legitimate case of this undivided inequality.",
+      "clause": "second-inequality",
+      "conclusion": "The displayed inequality is in the correct ≤ direction with exactly the coefficient binom(t,n) and the elementary polynomial of degree n−k.",
+      "definitions": "The Schur hook has arm t−n and leg n−k−1, evaluated on the original unshifted grid. Its norm is compared to the natural binomial coefficient cast to ℝ times the norm of e.",
+      "dependencies": "Paper p.15 immediately after (34), lines 909–912, and Section 3 (18), (19) determine this implication. The fixed claim includes it word for word in Lean.",
+      "hypotheses": "The common domain hypotheses remain in force, and all real parts are now required to be nonnegative, including zero.",
+      "nonvacuity": "For example an even-length list of real zeros satisfies all premises. The archive records a separate exact arithmetic counterexample with positive real parts to this clause.",
+      "quantifiers": "After the same universal binders, this conjunct is an implication with a universal coordinatewise real-part premise over all i in Fin n.",
+      "scope_and_credit": "The full source conjecture includes this additional inequality. The cited Lean theorem settles the combined proposition via the first conjunct, while the archive’s second-clause calculation is separately labeled computed.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "85c900e2e7f2536ccc0d793a6861bc6afc7955945c12813679bf4aae2092752d",
+  "repository": "lean4human/L4H-20261210-035131-1A10-OstrovskiiShcherbakovConjecture62",
+  "reviewer_operation": "site-review-SGvl0gfmY2C2oZKIYBEOtoja862oqXY2mm26dUlh6Gk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the full statement of Conjecture 6.2 on p.15 against both the English and Chinese decoded publication fields, frozen README, Section 3 and Definition 6.1, the displayed Q definition before Corollary 6.1, and the exact target bytes. The source quantifier chain, both grid conditions, the first shifted ratio and second conditional unshifted inequality are each accounted for. The disclosed total division of Q only adds trivially true first bounds at zero denominators and the known witness has nonzero denominator. The authors identify Conjecture 6.1 as equivalent, while Conjecture 6.3 and the Kallioniemi-set question have separate locations and scope.",
+  "source_digest": "1c83c015971b55dd5de5c686b152f2af8dc90224eca18356e24142fcebc04386",
+  "target_id": "proposition"
+}

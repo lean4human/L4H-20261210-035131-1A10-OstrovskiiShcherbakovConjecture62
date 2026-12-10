@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For all integers $0 \\le k < n \\le t$ and every self-conjugate grid $z_{1:n} \\in \\mathbb{D}^n$",
+      "id": "quantified-grid-domain",
+      "lean_fragment": "∀ k n t : ℕ, k < n → n ≤ t → ∀ z : Fin n → ℂ,\n    selfConjugate z → (∀ i, ‖z i‖ ≤ 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A grid is self-conjugate when every nonreal entry has its conjugate among the entries and every real value has even multiplicity.",
+      "id": "self-conjugacy",
+      "lean_fragment": "  (∀ i, (z i).im ≠ 0 → ∃ j, z j = conj (z i)) ∧\n    (∀ x : ℝ, Even ((Finset.univ.filter fun i => z i = (x : ℂ)).card))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$s_{(a\\mid b)}$ is the Schur polynomial of hook shape $(a+1,1^b)$, and $e_d$ is the elementary symmetric polynomial.",
+      "id": "symmetric-polynomials",
+      "lean_fragment": "noncomputable def e {n : ℕ} (d : ℕ) (z : Fin n → ℂ) : ℂ :=\n  ∑ s ∈ (Finset.univ : Finset (Fin n)).powersetCard d, ∏ i ∈ s, z i\n\nnoncomputable def h {n : ℕ} (d : ℕ) (z : Fin n → ℂ) : ℂ :=\n  ∑ s : Sym (Fin n) d, (s.val.map z).prod\n\nopen Classical in\nnoncomputable def schurHook {n : ℕ} (a b : ℕ) (z : Fin n → ℂ) : ℂ :=\n  ∑ c : Fin n, ∑ arm : Sym (Fin n) a,\n    ∑ leg ∈ (Finset.univ : Finset (Fin n)).powersetCard b,\n      if (∀ i ∈ arm.val, c ≤ i) ∧ (∀ j ∈ leg, c < j)\n      then z c * (arm.val.map z).prod * (∏ j ∈ leg, z j) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $Q_{t,n,k}$ is the alternating Schur-hook ratio in Corollary 6.1,",
+      "id": "ratio-definition",
+      "lean_fragment": "noncomputable def Q (t n k : ℕ) (ζ : Fin n → ℂ) : ℂ :=\n  ∑ d ∈ Finset.range (t - n + 1),\n    (-1 : ℂ) ^ d * ((t.choose (n + d) : ℂ) * schurHook d (n - k - 1) ζ) /\n      ((t.choose n : ℂ) * e (n - k) ζ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$|Q_{t,n,k}(z_{1:n}+1_n)| \\le 1$",
+      "id": "first-inequality",
+      "lean_fragment": "‖Q t n k (z + 1)‖ ≤ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If additionally $\\operatorname{Re}(z_{1:n}) \\in \\mathbb{R}^n_+$, prove $|s_{(t-n\\mid n-k-1)}(z_{1:n})| \\le \\binom{t}{n}|e_{n-k}(z_{1:n})|$.",
+      "id": "second-inequality",
+      "lean_fragment": "((∀ i, 0 ≤ (z i).re) →\n          ‖schurHook (t - n) (n - k - 1) z‖ ≤ (t.choose n : ℝ) * ‖e (n - k) z‖)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fcbddcc669c6455e7bcdb6b501eb630b6b1f9930",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes both universal inequalities, their common grid conditions and the additional nonnegative-real-part condition for the second. The fixed TrureTuring theorem refutes the combined assertion using the first inequality.",
+      "credit": "Dmitrii M. Ostrovskii and Pavel S. Shcherbakov, arXiv:2508.13554v2 (20 August 2025), Conjecture 6.2 on p.15. The formal disproof is credited to TrureTuring, revision 60e05b8f00446405fcf3d4251896a4c004852ef7, SelfConjugateGridSchurRatioRefutation.result.",
+      "motivation": "The authors seek exact worst-case bounds for derivatives of interpolation residuals on self-conjugate grids. Conjecture 6.2 reformulates the endpoint and origin assertions of Conjecture 6.1 as Schur-polynomial inequalities.",
+      "statement": "For all integers $0 \\le k < n \\le t$ and every self-conjugate grid $z_{1:n} \\in \\mathbb{D}^n$, prove that $|Q_{t,n,k}(z_{1:n}+1_n)| \\le 1$. If additionally $\\operatorname{Re}(z_{1:n}) \\in \\mathbb{R}^n_+$, prove $|s_{(t-n\\mid n-k-1)}(z_{1:n})| \\le \\binom{t}{n}|e_{n-k}(z_{1:n})|$.",
+      "title": "Refutation of Ostrovskii–Shcherbakov Conjecture 6.2"
+    },
+    "zh": {
+      "contribution": "冻结目标同时保留两条全称不等式、共同的网格条件及第二条逐坐标实部非负的附加条件。固定上游定理通过第一条的反例否证整个合取命题。",
+      "credit": "原猜想由 Dmitrii M. Ostrovskii 与 Pavel S. Shcherbakov 在 2025 年 8 月 20 日 arXiv:2508.13554v2 第 15 页提出。形式化否证归功于 TrureTuring 固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 的 SelfConjugateGridSchurRatioRefutation.result。",
+      "motivation": "论文研究自共轭节点上的插值余项导数极值。猜想 6.2 将猜想 6.1 的端点及原点断言改写为 Schur 多项式的两个界。",
+      "statement": "对所有整数 $0 \\le k < n \\le t$ 及每个自共轭网格 $z_{1:n} \\in \\mathbb{D}^n$，证明 $|Q_{t,n,k}(z_{1:n}+1_n)| \\le 1$。若另有 $\\operatorname{Re}(z_{1:n}) \\in \\mathbb{R}^n_+$，证明 $|s_{(t-n\\mid n-k-1)}(z_{1:n})| \\le \\binom{t}{n}|e_{n-k}(z_{1:n})|$。",
+      "title": "Ostrovskii–Shcherbakov 猜想 6.2 的否证"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-035131-1A10-OstrovskiiShcherbakovConjecture62",
+  "review_scope": {
+    "boundary_cases": "The target allows t=n, k=0, repeated entries, disk boundary, and real-part zero. At zero denominator Q is explicitly totalized to zero, giving the same universal first-inequality truth as the ordinary defined-ratio condition. The undivided second inequality retains zero cases.",
+    "correspondence": {
+      "conclusion": "The claim is the conjunction of the shifted ratio at most one and the conditional unshifted hook bound, with the original ≤ signs and binomial coefficient.",
+      "correspondence": "All target definitions and the proposition body match the fixed TrureTuring declaration textually after removing the namespace and renaming claim. The finite tableau description matches the source’s symmetric-polynomial definitions.",
+      "definitions": "Definition 6.1 gives literal conjugate membership for nonreal entries and even real multiplicity; Section 3 gives the elementary and SSYT hook sums; p.13 defines Q.",
+      "hypotheses": "The universal parameters obey 0≤k<n≤t, z is self-conjugate and lies in the closed unit polydisc, and only the second bound has coordinatewise nonnegative real parts.",
+      "reviewer": "site-review-SGvl0gfmY2C2oZKIYBEOtoja862oqXY2mm26dUlh6Gk",
+      "scope": "Conjecture 6.1 is the paper’s stated equivalent formulation. The independent Conjecture 6.3 and the Kallioniemi-set structure are outside this combined target. The proof direction is negation of this exact proposition.",
+      "source_statement": "Both inequalities in Conjecture 6.2, printed p.15, equation (34) and the following sentence, are present in the frozen README and target."
+    },
+    "dependencies": "The fixed original paper, Section 3, Definition 6.1 and Conjecture 6.2 provide the mathematical definitions and statement. The target imports Mathlib only. The cited disproof imports the frozen target and one fixed upstream module.",
+    "domains": "Natural k,n,t exactly cover the nonnegative integer chain. Fin n models the ordered complex list and preserves repetition and all coordinate conditions.",
+    "nonvacuity": "The fixed theorem supplies an admissible pair with squared norm 97/100 and shifted elementary sum 1/5. This witnesses a genuine rational ratio and avoids singular denominators.",
+    "preparer": "site-publication-fcbddcc669c6455e7bcdb6b501eb630b6b1f9930",
+    "reviewer": "site-review-SGvl0gfmY2C2oZKIYBEOtoja862oqXY2mm26dUlh6Gk",
+    "source_sha256": "1c83c015971b55dd5de5c686b152f2af8dc90224eca18356e24142fcebc04386",
+    "target_digest": "792dd53f9f75cab9a3cc0020ac3d3aa7c3b85cf8a0919162ca235c9568f6e7f4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dmitrii M. Ostrovskii",
+      "Pavel S. Shcherbakov"
+    ],
+    "locator": "Conjecture 6.2 (equivalent to Conjecture 6.1), printed p. 15, equation (34), including the second displayed inequality.",
+    "path": "README.md",
+    "prior_credit": "Ostrovskii and Shcherbakov state Conjecture 6.2 in arXiv:2508.13554v2. TrureTuring provides a kernel-checked refutation of the formal universal claim at revision 60e05b8f00446405fcf3d4251896a4c004852ef7, declaration D5.S3.Analytic.Interpolation.SelfConjugateGridSchurRatioRefutation.result, using (t,n,k)=(3,2,1) and a conjugate pair in the unit disk.",
+    "revision": "fcbddcc669c6455e7bcdb6b501eb630b6b1f9930",
+    "sha256": "1c83c015971b55dd5de5c686b152f2af8dc90224eca18356e24142fcebc04386"
+  },
+  "source_digest": "1c83c015971b55dd5de5c686b152f2af8dc90224eca18356e24142fcebc04386",
+  "sources": {
+    "README.md": {
+      "sha256": "1c83c015971b55dd5de5c686b152f2af8dc90224eca18356e24142fcebc04386"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Norm\nimport Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Tactic.FinCases\n\nopen scoped BigOperators ComplexConjugate\nopen Classical in\nnoncomputable def selfConjugate {n : ℕ} (z : Fin n → ℂ) : Prop :=\n  (∀ i, (z i).im ≠ 0 → ∃ j, z j = conj (z i)) ∧\n    (∀ x : ℝ, Even ((Finset.univ.filter fun i => z i = (x : ℂ)).card))\n\nnoncomputable def e {n : ℕ} (d : ℕ) (z : Fin n → ℂ) : ℂ :=\n  ∑ s ∈ (Finset.univ : Finset (Fin n)).powersetCard d, ∏ i ∈ s, z i\n\nnoncomputable def h {n : ℕ} (d : ℕ) (z : Fin n → ℂ) : ℂ :=\n  ∑ s : Sym (Fin n) d, (s.val.map z).prod\n\nopen Classical in\nnoncomputable def schurHook {n : ℕ} (a b : ℕ) (z : Fin n → ℂ) : ℂ :=\n  ∑ c : Fin n, ∑ arm : Sym (Fin n) a,\n    ∑ leg ∈ (Finset.univ : Finset (Fin n)).powersetCard b,\n      if (∀ i ∈ arm.val, c ≤ i) ∧ (∀ j ∈ leg, c < j)\n      then z c * (arm.val.map z).prod * (∏ j ∈ leg, z j) else 0\n\nnoncomputable def Q (t n k : ℕ) (ζ : Fin n → ℂ) : ℂ :=\n  ∑ d ∈ Finset.range (t - n + 1),\n    (-1 : ℂ) ^ d * ((t.choose (n + d) : ℂ) * schurHook d (n - k - 1) ζ) /\n      ((t.choose n : ℂ) * e (n - k) ζ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ k n t : ℕ, k < n → n ≤ t → ∀ z : Fin n → ℂ,\n    selfConjugate z → (∀ i, ‖z i‖ ≤ 1) →\n      ‖Q t n k (z + 1)‖ ≤ 1 ∧\n        ((∀ i, 0 ≤ (z i).re) →\n          ‖schurHook (t - n) (n - k - 1) z‖ ≤ (t.choose n : ℝ) * ‖e (n - k) z‖)\n",
+    "state": "preparing",
+    "target_digest": "792dd53f9f75cab9a3cc0020ac3d3aa7c3b85cf8a0919162ca235c9568f6e7f4"
+  },
+  "target_id": "proposition"
+}
