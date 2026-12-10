@@ -24,6 +24,30 @@
           "value": "这条猜想询问闭单位圆盘中的自共轭网格是否统一满足两个 Schur 多项式界，第二个界还要求实部逐坐标非负。"
         }
       },
+      "review": {
+        "boundary_cases": "The target allows t=n, k=0, repeated entries, disk boundary, and real-part zero. At zero denominator Q is explicitly totalized to zero, giving the same universal first-inequality truth as the ordinary defined-ratio condition. The undivided second inequality retains zero cases.",
+        "correspondence": {
+          "conclusion": "The claim is the conjunction of the shifted ratio at most one and the conditional unshifted hook bound, with the original ≤ signs and binomial coefficient.",
+          "correspondence": "All target definitions and the proposition body match the fixed TrureTuring declaration textually after removing the namespace and renaming claim. The finite tableau description matches the source’s symmetric-polynomial definitions.",
+          "definitions": "Definition 6.1 gives literal conjugate membership for nonreal entries and even real multiplicity; Section 3 gives the elementary and SSYT hook sums; p.13 defines Q.",
+          "hypotheses": "The universal parameters obey 0≤k<n≤t, z is self-conjugate and lies in the closed unit polydisc, and only the second bound has coordinatewise nonnegative real parts.",
+          "reviewer": "site-review-SGvl0gfmY2C2oZKIYBEOtoja862oqXY2mm26dUlh6Gk",
+          "scope": "Conjecture 6.1 is the paper’s stated equivalent formulation. The independent Conjecture 6.3 and the Kallioniemi-set structure are outside this combined target. The proof direction is negation of this exact proposition.",
+          "source_statement": "Both inequalities in Conjecture 6.2, printed p.15, equation (34) and the following sentence, are present in the frozen README and target."
+        },
+        "dependencies": "The fixed original paper, Section 3, Definition 6.1 and Conjecture 6.2 provide the mathematical definitions and statement. The target imports Mathlib only. The cited disproof imports the frozen target and one fixed upstream module.",
+        "domains": "Natural k,n,t exactly cover the nonnegative integer chain. Fin n models the ordered complex list and preserves repetition and all coordinate conditions.",
+        "evidence": {
+          "audit_sha256": "353b910f1f1d7a18865cc32ca618ae9137a52f5433af517607f46c998e3b1ebd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "85c900e2e7f2536ccc0d793a6861bc6afc7955945c12813679bf4aae2092752d"
+        },
+        "nonvacuity": "The fixed theorem supplies an admissible pair with squared norm 97/100 and shifted elementary sum 1/5. This witnesses a genuine rational ratio and avoids singular denominators.",
+        "preparer": "site-publication-fcbddcc669c6455e7bcdb6b501eb630b6b1f9930",
+        "reviewer": "site-review-SGvl0gfmY2C2oZKIYBEOtoja862oqXY2mm26dUlh6Gk",
+        "source_sha256": "1c83c015971b55dd5de5c686b152f2af8dc90224eca18356e24142fcebc04386",
+        "target_digest": "792dd53f9f75cab9a3cc0020ac3d3aa7c3b85cf8a0919162ca235c9568f6e7f4"
+      },
       "source": {
         "authors": [
           "Dmitrii M. Ostrovskii",
@@ -35,7 +59,7 @@
         "revision": "fcbddcc669c6455e7bcdb6b501eb630b6b1f9930",
         "sha256": "1c83c015971b55dd5de5c686b152f2af8dc90224eca18356e24142fcebc04386"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "792dd53f9f75cab9a3cc0020ac3d3aa7c3b85cf8a0919162ca235c9568f6e7f4"
     }
   }
